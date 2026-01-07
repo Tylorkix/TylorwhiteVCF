@@ -7,45 +7,45 @@
 
 <style>
 :root {
-  --bg: rgba(0,0,0,0.55);
-  --card: #ffffff;
-  --text: #000000;
-  --btn: #28a745;
+  --bg-overlay: rgba(0,0,0,0.55);
+  --card-bg: #111;
+  --text-color: #fff;
+  --btn-color: #28a745;
+  --neon1: #00ffff;
+  --neon2: #ff00ff;
+  --neon3: #00ff00;
+  --neon4: #ffd700;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; margin:0; padding:0; }
 
 body {
-  margin: 0;
   font-family: Arial, sans-serif;
   height: 100vh;
   overflow: hidden;
+  background: #000;
 }
 
-/* 🎥 Background Video */
+/* 🎥 Background video */
 #bgVideo {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  top:0; left:0;
+  width:100%; height:100%;
   object-fit: cover;
-  z-index: -2;
+  z-index:-2;
   pointer-events: none;
 }
 
-/* 🧊 Dark Overlay */
+/* Overlay for readability */
 .overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: var(--bg);
-  z-index: -1;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: var(--bg-overlay);
+  z-index:-1;
 }
 
-/* 📇 Card */
+/* Card container */
 .container {
   display: flex;
   justify-content: center;
@@ -54,59 +54,101 @@ body {
 }
 
 .card {
-  background: var(--card);
-  color: var(--text);
-  padding: 20px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 25px;
   border-radius: 14px;
   width: 100%;
   max-width: 380px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
 }
 
-input, button {
-  width: 100%;
+/* 🔹 Neon Inputs */
+@keyframes neonGlow {
+  0% { box-shadow: 0 0 5px var(--neon1), 0 0 15px var(--neon1); border-color: var(--neon1); }
+  25% { box-shadow: 0 0 5px var(--neon2), 0 0 15px var(--neon2); border-color: var(--neon2); }
+  50% { box-shadow: 0 0 5px var(--neon3), 0 0 15px var(--neon3); border-color: var(--neon3); }
+  75% { box-shadow: 0 0 5px var(--neon4), 0 0 15px var(--neon4); border-color: var(--neon4); }
+  100% { box-shadow: 0 0 5px var(--neon1), 0 0 15px var(--neon1); border-color: var(--neon1); }
+}
+
+input {
+  background: transparent;
+  color: #fff;
+  border: 2px solid var(--neon1);
+  border-radius: 8px;
+  outline: none;
+  animation: neonGlow 6s infinite linear;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
   padding: 12px;
   margin-top: 10px;
+  width: 100%;
   font-size: 16px;
 }
 
+input:hover,
+input:focus {
+  animation-play-state: paused;
+  box-shadow: 0 0 12px var(--neon1), 0 0 30px var(--neon1);
+  border-color: var(--neon1);
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+/* Neon Buttons with pulse */
 button {
   border: none;
   border-radius: 6px;
   cursor: pointer;
+  padding: 12px;
+  margin-top: 10px;
+  font-size: 16px;
+  color: #fff;
+  box-shadow: 0 0 5px var(--btn-color), 0 0 15px var(--btn-color);
+  animation: pulse 2s infinite alternate;
+  transition: 0.3s all ease;
 }
 
-.save-btn { background: var(--btn); color: #fff; }
-.wa-btn { background: #25D366; color: #fff; }
-.add-btn { background: #007bff; color: #fff; }
-.remove-btn { background: #dc3545; color: #fff; }
-.audio-btn { background: #6c757d; color: #fff; }
+button:hover {
+  animation-play-state: paused;
+  box-shadow: 0 0 12px var(--btn-color), 0 0 25px var(--btn-color);
+}
 
-/* Theme buttons */
+@keyframes pulse {
+  0% { box-shadow: 0 0 5px var(--btn-color), 0 0 15px var(--btn-color); }
+  50% { box-shadow: 0 0 12px var(--btn-color), 0 0 25px var(--btn-color); }
+  100% { box-shadow: 0 0 5px var(--btn-color), 0 0 15px var(--btn-color); }
+}
+
+/* Button types */
+.save-btn { background: var(--btn-color); }
+.wa-btn { background: #25D366; }
+.add-btn { background: #007bff; }
+.remove-btn { background: #dc3545; }
+.audio-btn { background: #6c757d; }
+
+/* Theme buttons container */
 .theme-buttons button { margin-top: 8px; }
 
-/* Dark card for dark & gold modes */
-.dark-card {
-  background: rgba(0,0,0,0.75);
-  color: #fff;
-}
 </style>
 </head>
 
 <body>
 
-<!-- 🎥 Background Video -->
+<!-- Video Background -->
 <video id="bgVideo" autoplay muted loop playsinline>
   <source src="https://d.uguu.se/RPPHhfxl.mp4" type="video/mp4">
 </video>
-
 <div class="overlay"></div>
 
-<!-- 🔊 Background Audio -->
+<!-- Background Audio -->
 <audio id="bgAudio" loop muted autoplay>
   <source src="https://d.uguu.se/biuALorr.mp3" type="audio/mpeg">
 </audio>
 
+<!-- Card -->
 <div class="container">
   <div class="card" id="card">
     <h2>Save Contact</h2>
@@ -122,6 +164,7 @@ button {
 
     <button class="save-btn" onclick="saveVCF()">Save Contact</button>
     <button class="wa-btn" onclick="openWhatsApp()">Chat on WhatsApp</button>
+
     <button class="audio-btn" onclick="toggleAudio()">🔊 Play / 🔇 Mute Music</button>
 
     <hr>
@@ -138,90 +181,72 @@ button {
 const audio = document.getElementById("bgAudio");
 const card = document.getElementById("card");
 
-/* ===== PHONE ===== */
-function formatPhone(phone) {
-  phone = phone.replace(/\D/g, "");
-  if (phone.startsWith("0")) phone = phone.substring(1);
-  if (!phone.startsWith("254")) phone = "254" + phone;
-  return "+" + phone;
+/* ===== PHONE FUNCTIONS ===== */
+function formatPhone(phone){
+  phone = phone.replace(/\D/g,"");
+  if(phone.startsWith("0")) phone = phone.substring(1);
+  if(!phone.startsWith("254")) phone="254"+phone;
+  return "+"+phone;
 }
-
-function addPhone() {
+function addPhone(){
   const input = document.createElement("input");
-  input.type = "tel";
-  input.className = "phone";
-  input.placeholder = "Phone Number (e.g 712345678)";
+  input.type="tel"; input.className="phone";
+  input.placeholder="Phone Number (e.g 712345678)";
   document.getElementById("phones").appendChild(input);
 }
-
-function removePhone() {
+function removePhone(){
   const phones = document.querySelectorAll(".phone");
-  if (phones.length > 1) phones[phones.length - 1].remove();
+  if(phones.length>1) phones[phones.length-1].remove();
 }
-
-function saveVCF() {
+function saveVCF(){
   const name = document.getElementById("name").value.trim();
   const phoneInputs = document.querySelectorAll(".phone");
-
-  if (!name) return alert("Enter a name");
-
-  let phonesVCF = "";
-  let firstPhone = "";
-
-  phoneInputs.forEach((input, i) => {
-    if (input.value.trim()) {
+  if(!name){ alert("Enter a name"); return;}
+  let phonesVCF = ""; let firstPhone = "";
+  phoneInputs.forEach((input,i)=>{
+    if(input.value.trim()){
       const phone = formatPhone(input.value);
-      phonesVCF += `TEL;TYPE=CELL:${phone}\n`;
-      if (i === 0) firstPhone = phone;
+      phonesVCF+=`TEL;TYPE=CELL:${phone}\n`;
+      if(i===0) firstPhone = phone;
     }
   });
-
-  if (!phonesVCF) return alert("Enter at least one phone number");
-
-  const vcf =
-`BEGIN:VCARD
-VERSION:3.0
-FN:${name}
-${phonesVCF}END:VCARD`;
-
-  const blob = new Blob([vcf], { type: "text/vcard" });
+  if(!phonesVCF){ alert("Enter at least one phone"); return;}
+  const vcf = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\n${phonesVCF}END:VCARD`;
+  const blob = new Blob([vcf], {type:"text/vcard"});
   const url = URL.createObjectURL(blob);
-
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${name}.vcf`;
-  a.click();
+  const a=document.createElement("a"); a.href=url; a.download=`${name}.vcf`; a.click();
   URL.revokeObjectURL(url);
-
-  window.firstPhone = firstPhone;
+  window.firstPhone=firstPhone;
 }
-
-function openWhatsApp() {
-  if (!window.firstPhone) return alert("Save contact first");
-  window.open(`https://wa.me/${window.firstPhone.replace("+","")}`, "_blank");
+function openWhatsApp(){
+  if(!window.firstPhone){ alert("Save contact first"); return;}
+  window.open(`https://wa.me/${window.firstPhone.replace("+","")}`,"_blank");
 }
 
 /* ===== AUDIO ===== */
-function toggleAudio() {
+function toggleAudio(){
   audio.muted = !audio.muted;
-  if (!audio.muted) audio.play();
+  if(!audio.muted) audio.play();
 }
 
 /* ===== THEMES ===== */
-function setLight() {
-  document.documentElement.style.setProperty("--bg", "rgba(0,0,0,0.55)");
-  card.classList.remove("dark-card");
+function setLight(){
+  document.documentElement.style.setProperty("--bg-overlay","rgba(0,0,0,0.55)");
+  document.documentElement.style.setProperty("--card-bg","#ffffff");
+  document.documentElement.style.setProperty("--text-color","#000");
+  document.documentElement.style.setProperty("--btn-color","#28a745");
 }
-
-function setDark() {
-  document.documentElement.style.setProperty("--bg", "rgba(0,0,0,0.75)");
-  card.classList.add("dark-card");
+function setDark(){
+  document.documentElement.style.setProperty("--bg-overlay","rgba(0,0,0,0.75)");
+  document.documentElement.style.setProperty("--card-bg","#111");
+  document.documentElement.style.setProperty("--text-color","#fff");
+  document.documentElement.style.setProperty("--btn-color","#0d6efd");
 }
-
-function setGold() {
-  document.documentElement.style.setProperty("--bg", "rgba(26,20,0,0.85)");
-  card.classList.add("dark-card");
-  document.documentElement.style.setProperty("--btn", "#ffd700");
+function setGold(){
+  document.documentElement.style.setProperty("--bg-overlay","rgba(26,20,0,0.85)");
+  document.documentElement.style.setProperty("--card-bg","#2b2100");
+  document.documentElement.style.setProperty("--text-color","#ffd700");
+  document.documentElement.style.setProperty("--btn-color","#ffd700");
 }
 </script>
 
