@@ -2,251 +2,210 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Save Contact</title>
+<title>VCF Contact Website</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<!-- Font Awesome for social icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <style>
-:root {
-  --bg-overlay: rgba(0,0,0,0.55);
-  --card-bg: #111;
-  --text-color: #fff;
-  --btn-color: #28a745;
-  --neon1: #00ffff;
-  --neon2: #ff00ff;
-  --neon3: #00ff00;
-  --neon4: #ffd700;
-}
-
-* { box-sizing: border-box; margin:0; padding:0; }
-
 body {
-  font-family: Arial, sans-serif;
-  height: 100vh;
-  overflow: hidden;
-  background: #000;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
 }
 
-/* 🎥 Background video */
-#bgVideo {
-  position: fixed;
-  top:0; left:0;
-  width:100%; height:100%;
-  object-fit: cover;
-  z-index:-2;
-  pointer-events: none;
+/* Logo */
+.logo {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+}
+.logo img {
+    height: 60px;
 }
 
-/* Overlay for readability */
-.overlay {
-  position: fixed;
-  top:0; left:0;
-  width:100%; height:100%;
-  background: var(--bg-overlay);
-  z-index:-1;
-}
-
-/* Card container */
+/* Main container */
 .container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100%;
+    max-width: 500px;
+    margin: 100px auto 120px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
 }
 
-.card {
-  background: var(--card-bg);
-  color: var(--text-color);
-  padding: 25px;
-  border-radius: 14px;
-  width: 100%;
-  max-width: 380px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+/* Form */
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
 }
-
-/* 🔹 Neon Inputs */
-@keyframes neonGlow {
-  0% { box-shadow: 0 0 5px var(--neon1), 0 0 15px var(--neon1); border-color: var(--neon1); }
-  25% { box-shadow: 0 0 5px var(--neon2), 0 0 15px var(--neon2); border-color: var(--neon2); }
-  50% { box-shadow: 0 0 5px var(--neon3), 0 0 15px var(--neon3); border-color: var(--neon3); }
-  75% { box-shadow: 0 0 5px var(--neon4), 0 0 15px var(--neon4); border-color: var(--neon4); }
-  100% { box-shadow: 0 0 5px var(--neon1), 0 0 15px var(--neon1); border-color: var(--neon1); }
-}
-
-input {
-  background: transparent;
-  color: #fff;
-  border: 2px solid var(--neon1);
-  border-radius: 8px;
-  outline: none;
-  animation: neonGlow 6s infinite linear;
-  transition: box-shadow 0.3s ease, border-color 0.3s ease;
-  padding: 12px;
-  margin-top: 10px;
-  width: 100%;
-  font-size: 16px;
-}
-
-input:hover,
-input:focus {
-  animation-play-state: paused;
-  box-shadow: 0 0 12px var(--neon1), 0 0 30px var(--neon1);
-  border-color: var(--neon1);
-}
-
-input::placeholder {
-  color: rgba(255,255,255,0.7);
-}
-
-/* Neon Buttons with pulse */
 button {
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  padding: 12px;
-  margin-top: 10px;
-  font-size: 16px;
-  color: #fff;
-  box-shadow: 0 0 5px var(--btn-color), 0 0 15px var(--btn-color);
-  animation: pulse 2s infinite alternate;
-  transition: 0.3s all ease;
+    background: #007bff;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:disabled {
+    background: gray;
+    cursor: not-allowed;
 }
 
-button:hover {
-  animation-play-state: paused;
-  box-shadow: 0 0 12px var(--btn-color), 0 0 25px var(--btn-color);
+/* Progress bar */
+.progress-container {
+    background: #ddd;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+.progress-bar {
+    height: 20px;
+    width: 0%;
+    background: green;
+    border-radius: 20px;
+    text-align: center;
+    color: #fff;
+    font-size: 12px;
 }
 
-@keyframes pulse {
-  0% { box-shadow: 0 0 5px var(--btn-color), 0 0 15px var(--btn-color); }
-  50% { box-shadow: 0 0 12px var(--btn-color), 0 0 25px var(--btn-color); }
-  100% { box-shadow: 0 0 5px var(--btn-color), 0 0 15px var(--btn-color); }
+/* Social buttons */
+.social {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
+.social a {
+    color: #fff;
+    padding: 12px;
+    border-radius: 50%;
+    text-align: center;
+}
+.whatsapp { background: #25D366; }
+.youtube { background: #FF0000; }
+.instagram { background: #C13584; }
+.telegram { background: #0088cc; }
+.tiktok { background: #000; }
+.x { background: #000; }
 
-/* Button types */
-.save-btn { background: var(--btn-color); }
-.wa-btn { background: #25D366; }
-.add-btn { background: #007bff; }
-.remove-btn { background: #dc3545; }
-.audio-btn { background: #6c757d; }
-
-/* Theme buttons container */
-.theme-buttons button { margin-top: 8px; }
-
+/* Media */
+.media {
+    margin-top: 20px;
+}
 </style>
 </head>
 
 <body>
 
-<!-- Video Background -->
-<video id="bgVideo" autoplay muted loop playsinline>
-  <source src="https://d.uguu.se/RPPHhfxl.mp4" type="video/mp4">
-</video>
-<div class="overlay"></div>
+<!-- Logo -->
+<div class="logo">
+    <img src="logo.png" alt="Company Logo">
+</div>
 
-<!-- Background Audio -->
-<audio id="bgAudio" loop muted autoplay>
-  <source src="https://d.uguu.se/biuALorr.mp3" type="audio/mpeg">
-</audio>
-
-<!-- Card -->
 <div class="container">
-  <div class="card" id="card">
-    <h2>Save Contact</h2>
+    <h2>Join Our VCF Contact List</h2>
 
-    <input type="text" id="name" placeholder="Full Name">
+    <form id="vcfForm">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="tel" id="phone" placeholder="+1234567890" required>
+        <input type="file" id="photo" accept="image/*">
 
-    <div id="phones">
-      <input type="tel" class="phone" placeholder="Phone Number (e.g 712345678)">
+        <button type="submit">Download VCF</button>
+    </form>
+
+    <!-- Progress -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar">0%</div>
     </div>
+    <p id="countText">Members: 0 / 1000</p>
 
-    <button class="add-btn" onclick="addPhone()">➕ Add Phone</button>
-    <button class="remove-btn" onclick="removePhone()">➖ Remove Phone</button>
+    <!-- Audio & Video -->
+    <div class="media">
+        <audio controls>
+            <source src="audio.mp3" type="audio/mpeg">
+        </audio>
 
-    <button class="save-btn" onclick="saveVCF()">Save Contact</button>
-    <button class="wa-btn" onclick="openWhatsApp()">Chat on WhatsApp</button>
-
-    <button class="audio-btn" onclick="toggleAudio()">🔊 Play / 🔇 Mute Music</button>
-
-    <hr>
-
-    <div class="theme-buttons">
-      <button onclick="setLight()">🌞 Light</button>
-      <button onclick="setDark()">🌙 Dark</button>
-      <button onclick="setGold()">🟡 Gold</button>
+        <video controls width="100%">
+            <source src="video.mp4" type="video/mp4">
+        </video>
     </div>
-  </div>
+</div>
+
+<!-- Social Buttons -->
+<div class="social">
+    <a class="whatsapp" href="#"><i class="fab fa-whatsapp"></i></a>
+    <a class="youtube" href="#"><i class="fab fa-youtube"></i></a>
+    <a class="instagram" href="#"><i class="fab fa-instagram"></i></a>
+    <a class="telegram" href="#"><i class="fab fa-telegram"></i></a>
+    <a class="tiktok" href="#"><i class="fab fa-tiktok"></i></a>
+    <a class="x" href="#"><i class="fab fa-x-twitter"></i></a>
 </div>
 
 <script>
-const audio = document.getElementById("bgAudio");
-const card = document.getElementById("card");
+let maxMembers = 1000;
+let members = 0;
 
-/* ===== PHONE FUNCTIONS ===== */
-function formatPhone(phone){
-  phone = phone.replace(/\D/g,"");
-  if(phone.startsWith("0")) phone = phone.substring(1);
-  if(!phone.startsWith("254")) phone="254"+phone;
-  return "+"+phone;
-}
-function addPhone(){
-  const input = document.createElement("input");
-  input.type="tel"; input.className="phone";
-  input.placeholder="Phone Number (e.g 712345678)";
-  document.getElementById("phones").appendChild(input);
-}
-function removePhone(){
-  const phones = document.querySelectorAll(".phone");
-  if(phones.length>1) phones[phones.length-1].remove();
-}
-function saveVCF(){
-  const name = document.getElementById("name").value.trim();
-  const phoneInputs = document.querySelectorAll(".phone");
-  if(!name){ alert("Enter a name"); return;}
-  let phonesVCF = ""; let firstPhone = "";
-  phoneInputs.forEach((input,i)=>{
-    if(input.value.trim()){
-      const phone = formatPhone(input.value);
-      phonesVCF+=`TEL;TYPE=CELL:${phone}\n`;
-      if(i===0) firstPhone = phone;
+const form = document.getElementById("vcfForm");
+const progressBar = document.getElementById("progressBar");
+const countText = document.getElementById("countText");
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (members >= maxMembers) {
+        alert("Member limit reached!");
+        form.querySelector("button").disabled = true;
+        return;
     }
-  });
-  if(!phonesVCF){ alert("Enter at least one phone"); return;}
-  const vcf = `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\n${phonesVCF}END:VCARD`;
-  const blob = new Blob([vcf], {type:"text/vcard"});
-  const url = URL.createObjectURL(blob);
-  const a=document.createElement("a"); a.href=url; a.download=`${name}.vcf`; a.click();
-  URL.revokeObjectURL(url);
-  window.firstPhone=firstPhone;
-}
-function openWhatsApp(){
-  if(!window.firstPhone){ alert("Save contact first"); return;}
-  window.open(`https://wa.me/${window.firstPhone.replace("+","")}`,"_blank");
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+
+    phone = normalizePhone(phone);
+    if (!phone) {
+        alert("Invalid phone number");
+        return;
+    }
+
+    generateVCF(name, phone);
+
+    members++;
+    updateProgress();
+});
+
+function normalizePhone(phone) {
+    phone = phone.replace(/[^\d+]/g, "");
+    if (!phone.startsWith("+")) {
+        phone = "+" + phone;
+    }
+    return phone.length >= 8 ? phone : null;
 }
 
-/* ===== AUDIO ===== */
-function toggleAudio(){
-  audio.muted = !audio.muted;
-  if(!audio.muted) audio.play();
+function generateVCF(name, phone) {
+    const vcf = `BEGIN:VCARD
+VERSION:3.0
+FN:${name}
+TEL:${phone}
+END:VCARD`;
+
+    const blob = new Blob([vcf], { type: "text/vcard" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `${name}.vcf`;
+    link.click();
 }
 
-/* ===== THEMES ===== */
-function setLight(){
-  document.documentElement.style.setProperty("--bg-overlay","rgba(0,0,0,0.55)");
-  document.documentElement.style.setProperty("--card-bg","#ffffff");
-  document.documentElement.style.setProperty("--text-color","#000");
-  document.documentElement.style.setProperty("--btn-color","#28a745");
-}
-function setDark(){
-  document.documentElement.style.setProperty("--bg-overlay","rgba(0,0,0,0.75)");
-  document.documentElement.style.setProperty("--card-bg","#111");
-  document.documentElement.style.setProperty("--text-color","#fff");
-  document.documentElement.style.setProperty("--btn-color","#0d6efd");
-}
-function setGold(){
-  document.documentElement.style.setProperty("--bg-overlay","rgba(26,20,0,0.85)");
-  document.documentElement.style.setProperty("--card-bg","#2b2100");
-  document.documentElement.style.setProperty("--text-color","#ffd700");
-  document.documentElement.style.setProperty("--btn-color","#ffd700");
+function updateProgress() {
+    let percent = Math.round((members / maxMembers) * 100);
+    progressBar.style.width = percent + "%";
+    progressBar.textContent = percent + "%";
+    countText.textContent = `Members: ${members} / ${maxMembers}`;
+
+    if (members >= maxMembers) {
+        form.querySelector("button").disabled = true;
+    }
 }
 </script>
 
